@@ -15,8 +15,7 @@
     "numberOfPins": 4,
     "instantiation": {
       "kind": "function",
-      "fullyQualifiedName": "SH1106_OLED.init,SH1106_OLED.initAtAddress,SH1106_OLED.clear,SH1106_OLED.showText,SH1106_OLED.showNumberOnLine,SH1106_OLED.showString,SH1106_OLED.showNumber,SH1106_OLED.pixel,SH1106_OLED.hline,SH1106_OLED.vline,SH1106_OLED.rect,SH1106_OLED.setLargeText,SH1106_OLED.setBrightness,SH1106_OLED.draw",
-      "argumentRoles": [{ "pinInstantiationIdx": 0 }]
+      "fullyQualifiedName": "SH1106_OLED.init,SH1106_OLED.initAtAddress"
     },
     "pinDefinitions": [
       { "target": "threeVolt", "style": "male", "orientation": "+Y" },

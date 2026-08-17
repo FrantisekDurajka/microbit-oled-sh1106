@@ -122,8 +122,8 @@ namespace SH1106_OLED {
     }
 
     /** Start an OLED with a different I2C address, such as 0x3D. */
-    //% blockId=SH1106_OLED_INIT_ADDRESS block="connect SH1106 OLED at address $address"
-    //% address.defl=0x3C
+    //% blockId=SH1106_OLED_INIT_ADDRESS block="connect SH1106 OLED at address $addressValue"
+    //% addressValue.defl=0x3C
     //% weight=60 group="More" advanced=true
     //% parts="SH1106_OLED" trackArgs=0
     export function initAtAddress(addressValue: number): void {
@@ -156,7 +156,6 @@ namespace SH1106_OLED {
     /** Clear everything from the OLED. */
     //% blockId=SH1106_OLED_CLEAR block="clear OLED"
     //% weight=95 blockGap=8 group="Start"
-    //% parts="SH1106_OLED" trackArgs=0
     export function clear(): void {
         buffer.fill(0)
         draw()
@@ -166,7 +165,6 @@ namespace SH1106_OLED {
     //% blockId=SH1106_OLED_SHOW_TEXT_LINE block="show text $text on line $line"
     //% text.defl="Hello!" line.min=0 line.max=3
     //% weight=90 blockGap=8 group="Text"
-    //% parts="SH1106_OLED" trackArgs=0
     export function showText(text: string, line: number): void {
         clearTextLine(line)
         showString(text, 0, line)
@@ -177,7 +175,6 @@ namespace SH1106_OLED {
     //% blockId=SH1106_OLED_SHOW_NUMBER_LINE block="show number $number on line $line"
     //% line.min=0 line.max=3
     //% weight=89 blockGap=8 group="Text"
-    //% parts="SH1106_OLED" trackArgs=0
     export function showNumberOnLine(number: number, line: number): void {
         showText(number.toString(), line)
     }
@@ -186,7 +183,6 @@ namespace SH1106_OLED {
     //% blockId=SH1106_OLED_SHOW_STRING block="show text $text at x $x y $y"
     //% text.defl="Hello!" x.min=0 x.max=12 y.min=0 y.max=3
     //% weight=88 blockGap=8 group="Text" advanced=true
-    //% parts="SH1106_OLED" trackArgs=0
     export function showString(text: string, x: number, y: number): void {
         for (let i = 0; i < text.length; i++) {
             const code = text.charCodeAt(i)
@@ -200,7 +196,6 @@ namespace SH1106_OLED {
     //% blockId=SH1106_OLED_SHOW_NUMBER block="show number $number at x $x y $y"
     //% x.min=0 x.max=12 y.min=0 y.max=3
     //% weight=87 blockGap=8 group="Text" advanced=true
-    //% parts="SH1106_OLED" trackArgs=0
     export function showNumber(number: number, x: number, y: number): void {
         showString(number.toString(), x, y)
     }
@@ -209,7 +204,6 @@ namespace SH1106_OLED {
     //% blockId=SH1106_OLED_PIXEL block="set dot x $x y $y to $color"
     //% color.defl=1 x.min=0 x.max=63 y.min=0 y.max=31
     //% weight=80 group="Draw" advanced=true
-    //% parts="SH1106_OLED" trackArgs=0
     export function pixel(x: number, y: number, color: number = 1): void {
         setLogicalPixel(x, y, color)
         draw()
@@ -218,7 +212,6 @@ namespace SH1106_OLED {
     /** Draw a horizontal line. */
     //% blockId=SH1106_OLED_HLINE block="draw horizontal line x $x y $y length $length"
     //% weight=79 group="Draw" advanced=true
-    //% parts="SH1106_OLED" trackArgs=0
     export function hline(x: number, y: number, length: number): void {
         for (let i = 0; i < length; i++) setLogicalPixel(x + i, y, 1)
         draw()
@@ -227,7 +220,6 @@ namespace SH1106_OLED {
     /** Draw a vertical line. */
     //% blockId=SH1106_OLED_VLINE block="draw vertical line x $x y $y length $length"
     //% weight=78 group="Draw" advanced=true
-    //% parts="SH1106_OLED" trackArgs=0
     export function vline(x: number, y: number, length: number): void {
         for (let i = 0; i < length; i++) setLogicalPixel(x, y + i, 1)
         draw()
@@ -236,7 +228,6 @@ namespace SH1106_OLED {
     /** Draw a rectangle outline. */
     //% blockId=SH1106_OLED_RECT block="draw rectangle x $x y $y width $width height $height"
     //% weight=77 group="Draw" advanced=true
-    //% parts="SH1106_OLED" trackArgs=0
     export function rect(x: number, y: number, width: number, height: number): void {
         if (width <= 0 || height <= 0) return
         for (let i = 0; i < width; i++) {
@@ -254,7 +245,6 @@ namespace SH1106_OLED {
     //% blockId=SH1106_OLED_LARGE_TEXT block="use large text $enabled"
     //% enabled.defl=true
     //% weight=70 group="More" advanced=true
-    //% parts="SH1106_OLED" trackArgs=0
     export function setLargeText(enabled: boolean = true): void {
         largeText = enabled
     }
@@ -263,7 +253,6 @@ namespace SH1106_OLED {
     //% blockId=SH1106_OLED_CONTRAST block="set OLED brightness $brightness"
     //% brightness.min=0 brightness.max=255 brightness.defl=128
     //% weight=69 group="More" advanced=true
-    //% parts="SH1106_OLED" trackArgs=0
     export function setBrightness(brightness: number): void {
         command2(0x81, Math.max(0, Math.min(255, Math.floor(brightness))))
     }
@@ -271,7 +260,6 @@ namespace SH1106_OLED {
     /** Send the picture in memory to the OLED. Normally blocks do this for you. */
     //% blockId=SH1106_OLED_DRAW block="refresh OLED"
     //% weight=68 group="More" advanced=true
-    //% parts="SH1106_OLED" trackArgs=0
     export function draw(): void {
         for (let page = 0; page < PAGES; page++) {
             setPosition(0, page)
