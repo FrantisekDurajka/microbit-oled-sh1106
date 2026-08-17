@@ -114,11 +114,12 @@ namespace SH1106_OLED {
      * Connect to a 128x64 SH1106 OLED. Use 0x3C for most modules.
      * Connect VCC to 3V, GND to GND, SCL to pin 19 and SDA to pin 20.
      */
-    //% blockId=SH1106_OLED_INIT block="connect SH1106 OLED"
+    //% blockId=SH1106_OLED_INIT block="connect SH1106 OLED at address $addressValue"
+    //% addressValue.defl=0x3C
     //% weight=100 blockGap=8 group="Start"
     //% parts="SH1106_OLED" trackArgs=0
-    export function init(): void {
-        start(DEFAULT_ADDRESS)
+    export function init(addressValue: number = DEFAULT_ADDRESS): void {
+        start(addressValue)
     }
 
     /** Start an OLED with a different I2C address, such as 0x3D. */

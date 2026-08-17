@@ -14,20 +14,21 @@ two-column display-RAM offset.
 | SCL | P19 |
 | SDA | P20 |
 
-Most modules use I2C address **0x3C**. If the screen stays blank, open the
-`More` group and try **connect SH1106 OLED at address 0x3D**.
+Most modules use I2C address **0x3C**. If the screen stays blank, change the
+address field in the `connect SH1106 OLED` block to **0x3D**.
 
 ## First program
 
 Put these blocks in `on start`:
 
 ```blocks
-SH1106_OLED.init()
+SH1106_OLED.init(0x3C)
 SH1106_OLED.showText("Hello!", 0)
 ```
 
-`connect SH1106 OLED` selects big, easy-to-read text by default. There are four
-text rows (0–3), and around twelve characters fit on each row. `show text` and
+Use address `0x3C` unless your module specifies a different address. Connecting
+the OLED selects big, easy-to-read text by default. There are four text rows
+(0–3), and around twelve characters fit on each row. `show text` and
 `show number` replace the selected line, which makes counters and messages
 predictable. The `Draw` and `More` groups are optional extras for when the
 basics are familiar.

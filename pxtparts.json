@@ -15,7 +15,8 @@
     "numberOfPins": 4,
     "instantiation": {
       "kind": "function",
-      "fullyQualifiedName": "SH1106_OLED.init,SH1106_OLED.initAtAddress"
+      "fullyQualifiedName": "SH1106_OLED.init,SH1106_OLED.initAtAddress",
+      "argumentRoles": [{ "pinInstantiationIdx": 0 }]
     },
     "pinDefinitions": [
       { "target": "threeVolt", "style": "male", "orientation": "+Y" },
