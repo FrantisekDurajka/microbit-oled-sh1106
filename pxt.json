@@ -1,0 +1,23 @@
+{
+  "name": "sh1106-oled-microbit",
+  "version": "1.0.0",
+  "description": "A simple SH1106 128x64 I2C OLED extension for BBC micro:bit",
+  "license": "MIT",
+  "dependencies": {
+    "core": "*"
+  },
+  "files": [
+    "README.md",
+    "sh1106.ts",
+    "pxtparts.json",
+    "parts/sh1106-oled.svg"
+  ],
+  "testFiles": [
+    "test.ts"
+  ],
+  "public": true,
+  "supportedTargets": [
+    "microbit"
+  ],
+  "preferredEditor": "tsprj"
+}
